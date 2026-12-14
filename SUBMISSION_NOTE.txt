@@ -1,0 +1,5 @@
+PROJECT FRESHCART — BATCH 011
+
+Submit this project separately through its LMS submission activity. Keep raw data unchanged. Include cleaned data, completed notebook, Excel analysis, SQL scripts/results, charts, and the project process report as detailed in LogicByte_Batch011_Project1_FreshCart_Instructions.docx.
+
+Do not wait to bundle later projects into this submission. The next project is released only after this project is submitted, according to the staged release schedule.
