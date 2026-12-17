@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FreshCart | Interactive Retail Analytics Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #fff;
+            --ink: #172033;
+            --muted: #667085;
+            --accent: #6654d9;
+            --line: #e6eaf2
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            color: var(--ink)
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px 20px 50px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 22px
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 36px)
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 7px
+        }
+
+        .tag {
+            background: #ece9ff;
+            color: #4938b5;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin: 18px 0
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 3px 12px #18223008
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .05em
+        }
+
+        .kpi-value {
+            font-size: clamp(20px, 2vw, 30px);
+            font-weight: 750;
+            margin-top: 9px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .chart {
+            min-height: 360px
+        }
+
+        .wide {
+            grid-column: 1/-1
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 8px
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.6
+        }
+
+        @media(max-width:760px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .wide {
+                grid-column: auto
+            }
+
+            .chart {
+                min-height: 320px
+            }
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        /* Medium screens – 3 cards */
+        @media (max-width: 992px) {
+            .kpis {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* Small screens – 1 card */
+        @media (max-width: 576px) {
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div>
+                <h1>FreshCart Retail Analytics</h1>
+                <div class="sub">Interactive exploration of 2025 retail transaction data</div>
+            </div><span class="tag">DATA ANALYTICS • SQL • PYTHON</span>
+        </header>
+        <section class="kpis">
+            <div class="card">
+                <div class="kpi-label">TOTAL REVENUE</div>
+                <div class="kpi-value">₹809,220.15</div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">TOTAL PROFIT</div>
+                <div class="kpi-value">₹103,087.15</div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">TRANSACTION RECORDS</div>
+                <div class="kpi-value">2,577</div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">UNIQUE CUSTOMERS</div>
+                <div class="kpi-value">851</div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">PRODUCTS</div>
+                <div class="kpi-value">36</div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">OVERALL PROFIT MARGIN*</div>
+                <div class="kpi-value">12.74%</div>
+            </div>
+        </section>
+        <section class="grid">
+            <div class="card">
+                <h2>Revenue by City</h2>
+                <div id="city" class="chart"></div>
+            </div>
+            <div class="card">
+                <h2>Revenue by Category</h2>
+                <div id="category" class="chart"></div>
+            </div>
+            <div class="card">
+                <h2>Monthly Revenue & Profit</h2>
+                <div id="monthly" class="chart"></div>
+            </div>
+            <div class="card">
+                <h2>Top Products by Revenue</h2>
+                <div id="products" class="chart"></div>
+            </div>
+            <div class="card">
+                <h2>Payment Mode Mix</h2>
+                <div id="payment" class="chart"></div>
+            </div>
+            <div class="card">
+                <h2>Delivery Status Distribution</h2>
+                <div id="delivery" class="chart"></div>
+            </div>
+        </section>
+        <footer>*Calculated as total profit divided by total revenue using the supplied CSV values. Revenue and profit
+            are zero for cancelled and returned rows in this dataset, so the totals reflect delivered transactions. This
+            dashboard uses aggregated data only and does not expose customer names or IDs. Source: FreshCart CSV
+            supplied for this project.</footer>
+    </main>
+    <script>
+        const D = { "city": [{ "city": "Bengaluru", "records": 644, "revenue": 192897.05, "profit": 25084.05 }, { "city": "Delhi", "records": 439, "revenue": 161293.65, "profit": 16648.65 }, { "city": "Mumbai", "records": 490, "revenue": 139244.8, "profit": 18701.8 }, { "city": "Hyderabad", "records": 324, "revenue": 105287.3, "profit": 13442.3 }, { "city": "Pune", "records": 280, "revenue": 89788.15, "profit": 13872.15 }, { "city": "Chennai", "records": 248, "revenue": 81617.0, "profit": 10065.0 }, { "city": "Kolkata", "records": 152, "revenue": 39092.2, "profit": 5273.2 }], "category": [{ "category": "Staples", "records": 457, "revenue": 335181.85, "profit": 13123.85 }, { "category": "Dairy", "records": 520, "revenue": 96575.25, "profit": 11819.25 }, { "category": "Fruits & Vegetables", "records": 609, "revenue": 89669.5, "profit": 20817.5 }, { "category": "Beverages", "records": 222, "revenue": 82956.65, "profit": 14566.65 }, { "category": "Snacks", "records": 243, "revenue": 65425.5, "profit": 12372.5 }, { "category": "Household", "records": 171, "revenue": 52082.4, "profit": 9588.4 }, { "category": "Personal Care", "records": 120, "revenue": 51578.25, "profit": 11884.25 }, { "category": "Bakery", "records": 235, "revenue": 35750.75, "profit": 8914.75 }], "monthly": [{ "month": "Jan", "revenue": 44048.35, "profit": 6598.35, "records": 188 }, { "month": "Feb", "revenue": 53530.15, "profit": 7971.15, "records": 167 }, { "month": "Mar", "revenue": 61862.5, "profit": 8773.5, "records": 189 }, { "month": "Apr", "revenue": 42583.45, "profit": 5880.45, "records": 174 }, { "month": "May", "revenue": 56230.35, "profit": 7509.35, "records": 188 }, { "month": "Jun", "revenue": 71225.35, "profit": 7038.35, "records": 204 }, { "month": "Jul", "revenue": 69967.8, "profit": 10074.8, "records": 184 }, { "month": "Aug", "revenue": 86581.0, "profit": 12416.0, "records": 256 }, { "month": "Sep", "revenue": 74417.8, "profit": 9098.8, "records": 224 }, { "month": "Oct", "revenue": 74444.75, "profit": 8028.75, "records": 273 }, { "month": "Nov", "revenue": 90820.2, "profit": 8281.2, "records": 278 }, { "month": "Dec", "revenue": 83508.45, "profit": 11416.45, "records": 252 }], "payment": [{ "payment_mode": "COD", "records": 519, "revenue": 153427.2 }, { "payment_mode": "Card", "records": 473, "revenue": 143347.25 }, { "payment_mode": "UPI", "records": 1585, "revenue": 512445.7 }], "delivery": [{ "status": "Delivered", "records": 2260 }, { "status": "Cancelled", "records": 239 }, { "status": "Returned", "records": 78 }], "products": [{ "product_name": "Basmati rice 5 kg", "revenue": 160452.5, "profit": 9252.5 }, { "product_name": "Atta 10 kg", "revenue": 97152.0, "profit": 402.0 }, { "product_name": "Apples 1 kg", "revenue": 41877.0, "profit": 10005.0 }, { "product_name": "Instant coffee 100 g", "revenue": 38346.75, "profit": 5576.75 }, { "product_name": "Cheese slices 200 g", "revenue": 35097.25, "profit": 5193.25 }, { "product_name": "Sunflower oil 1 L", "revenue": 34844.0, "profit": 896.0 }, { "product_name": "Toor dal 1 kg", "revenue": 32463.75, "profit": 2643.75 }, { "product_name": "Dark chocolate 100 g", "revenue": 24255.0, "profit": 6495.0 }] };
+        const common = { paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', margin: { l: 65, r: 20, t: 20, b: 65 }, font: { family: 'Inter, Arial', color: '#344054' }, autosize: true };
+        Plotly.newPlot('city', [{ type: 'bar', x: D.city.map(x => x.city), y: D.city.map(x => x.revenue), marker: { color: '#6654d9' }, hovertemplate: '%{x}<br>Revenue: ₹%{y:,.2f}<extra></extra>' }], { ...common, yaxis: { title: 'Revenue (₹)', gridcolor: '#edf0f5' }, xaxis: { tickangle: -20 } }, { responsive: true, displaylogo: false });
+        Plotly.newPlot('category', [{ type: 'bar', orientation: 'h', y: D.category.map(x => x.category).reverse(), x: D.category.map(x => x.revenue).reverse(), marker: { color: '#1b9a8a' }, hovertemplate: '%{y}<br>Revenue: ₹%{x:,.2f}<extra></extra>' }], { ...common, xaxis: { title: 'Revenue (₹)', gridcolor: '#edf0f5' }, yaxis: { automargin: true } }, { responsive: true, displaylogo: false });
+        Plotly.newPlot('monthly', [{ type: 'scatter', mode: 'lines+markers', name: 'Revenue', x: D.monthly.map(x => x.month), y: D.monthly.map(x => x.revenue), line: { color: '#6654d9', width: 3 } }, { type: 'scatter', mode: 'lines+markers', name: 'Profit', x: D.monthly.map(x => x.month), y: D.monthly.map(x => x.profit), line: { color: '#1b9a8a', width: 3 } }], { ...common, yaxis: { title: 'Amount (₹)', gridcolor: '#edf0f5' }, legend: { orientation: 'h', y: 1.15 } }, { responsive: true, displaylogo: false });
+        Plotly.newPlot('products', [{ type: 'bar', orientation: 'h', y: D.products.map(x => x.product_name).reverse(), x: D.products.map(x => x.revenue).reverse(), marker: { color: '#e59b36' }, hovertemplate: '%{y}<br>Revenue: ₹%{x:,.2f}<extra></extra>' }], { ...common, xaxis: { title: 'Revenue (₹)', gridcolor: '#edf0f5' }, yaxis: { automargin: true } }, { responsive: true, displaylogo: false });
+        Plotly.newPlot('payment', [{ type: 'pie', labels: D.payment.map(x => x.payment_mode), values: D.payment.map(x => x.records), hole: .55, textinfo: 'label+percent', hovertemplate: '%{label}<br>Records: %{value:,}<extra></extra>' }], { ...common, showlegend: true, legend: { orientation: 'h', y: -.12 } }, { responsive: true, displaylogo: false });
+        Plotly.newPlot('delivery', [{ type: 'pie', labels: D.delivery.map(x => x.status), values: D.delivery.map(x => x.records), hole: .55, textinfo: 'label+percent', hovertemplate: '%{label}<br>Records: %{value:,}<extra></extra>' }], { ...common, showlegend: true, legend: { orientation: 'h', y: -.12 } }, { responsive: true, displaylogo: false });
+    </script>
+</body>
+
+</html>
