@@ -108,6 +108,7 @@ Created an interactive dashboard to present key performance indicators and visua
 Explore the interactive FreshCart dashboard:
 
 **[View FreshCart Interactive Dashboard](freshcart_dashboard.png)**
+![FreshCart Interactive Dashboard](./freshcart_dashboard.png)
 
 Dashboard includes:
 - Revenue and profit KPIs
